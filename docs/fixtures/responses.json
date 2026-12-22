@@ -1,0 +1,205 @@
+[
+ {
+  "url": "https://www.theaudiodb.com/api/v1/json/123/search.php",
+  "query": {
+   "s": "daft punk"
+  },
+  "status": 200,
+  "body": {
+   "artists": [
+    {
+     "idArtist": "111492",
+     "strArtist": "Daft Punk",
+     "strArtistStripped": null,
+     "strArtistAlternate": "",
+     "strLabel": "Columbia",
+     "idLabel": "43473",
+     "intFormedYear": "1992",
+     "intBornYear": null,
+     "intDiedYear": "2021",
+     "intPopularity": "82",
+     "intFollowers": "10553313",
+     "strDisbanded": "Yes",
+     "strStyle": "Electronic",
+     "strGenre": "House",
+     "strMood": "Happy",
+     "strWebsite": "",
+     "strFacebook": "",
+     "strTwitter": "1",
+     "strBiography": "Daft Punk are an electronic music duo consisting of French musicians Guy-Manuel de Homem-Christo and Thomas Bangalter.",
+     "strGender": "Male",
+     "intMembers": "2",
+     "strCountry": "Paris, France",
+     "strCountryCode": "FR",
+     "strArtistThumb": "https://r2.theaudiodb.com/images/media/artist/thumb/qcyfm01659232813.jpg",
+     "strArtistLogo": "https://r2.TheAudioDB.com/images/media/artist/logo/8ps8s51728382292.png",
+     "strArtistCutout": "https://r2.theaudiodb.com/images/media/artist/cutout/5h446x1641549508.png",
+     "strArtistClearart": "https://r2.theaudiodb.com/images/media/artist/clearart/vqtypq1510827731.png",
+     "strArtistWideThumb": "https://r2.theaudiodb.com/images/media/artist/widethumb/qwxrrr1516267615.jpg",
+     "strArtistFanart": "https://r2.theaudiodb.com/images/media/artist/fanart/tpk77s1658472990.jpg",
+     "strArtistFanart2": "https://r2.theaudiodb.com/images/media/artist/fanart/hqy3h91658473125.jpg",
+     "strArtistFanart3": "https://r2.theaudiodb.com/images/media/artist/fanart/xu0ewr1658473219.jpg",
+     "strArtistFanart4": "https://r2.theaudiodb.com/images/media/artist/fanart/votqnn1658473309.jpg",
+     "strArtistBanner": "https://r2.theaudiodb.com/images/media/artist/banner/spxqsu1346241150.jpg",
+     "strMusicBrainzID": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+     "strISNIcode": null,
+     "strLastFMChart": "http://www.last.fm/music/Daft Punk/+charts?rangetype=6month",
+     "intCharted": "7",
+     "strLocked": "unlocked",
+     "intChecked": "0"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://www.theaudiodb.com/api/v1/json/123/searchalbum.php",
+  "query": {
+   "s": "daft punk",
+   "a": "Homework"
+  },
+  "status": 200,
+  "body": {
+   "album": [
+    {
+     "idAlbum": "2112973",
+     "idArtist": "111492",
+     "idLabel": "0",
+     "strAlbum": "Homework",
+     "strAlbumStripped": "Homework",
+     "strArtist": "Daft Punk",
+     "strArtistStripped": "Daft Punk",
+     "intYearReleased": "1997",
+     "strStyle": "Electronic",
+     "strGenre": "House",
+     "strLabel": "",
+     "strReleaseFormat": "Album",
+     "intSales": "0",
+     "strAlbumThumb": "https://r2.theaudiodb.com/images/media/album/thumb/a4oagq1605597689.jpg",
+     "strAlbumThumbHQ": null,
+     "strAlbumBack": "https://r2.theaudiodb.com/images/media/album/back/xytxss1537090052.jpg",
+     "strAlbumCDart": "https://r2.theaudiodb.com/images/media/album/cdart/homework-4dfd99b8c5213.png",
+     "strAlbumSpine": "https://r2.theaudiodb.com/images/media/album/spine/vxxrvr1537090024.jpg",
+     "strAlbum3DCase": "https://r2.theaudiodb.com/images/media/album/3dcase/rxxvsu1537089989.png",
+     "strAlbum3DFlat": "https://r2.theaudiodb.com/images/media/album/3dflat/vvyxpu1537089954.png",
+     "strAlbum3DFace": "https://r2.theaudiodb.com/images/media/album/3dface/uruwtw1537089982.png",
+     "strAlbum3DThumb": "https://r2.theaudiodb.com/images/media/album/3dthumb/70xhx11605597679.png",
+     "strDescription": "Homework is the debut studio album released by French electronic music duo Daft Punk in January 20, 1997.",
+     "intLoved": "4",
+     "intScore": "9",
+     "intScoreVotes": "6",
+     "intPopularity": "65",
+     "strReview": "Even before they pulled a Kraftwerk and turned into robots, Daft Punk’s talent for mythmaking was as precocious as their production skills. They first passed a cassette of their music to Stuart MacMillan, co-founder of the Scottish techno label Soma, at a Euro Disney rave in 1993. Then, following the release of just two singles, Parisians Guy-Manuel de Homem-Christo and Thomas Bangalter were snapped up by Virgin and set to work on their debut album.\nWhen Homework arrived in 1997, Britpop’s wane was too incipient to be detected and dance albums tended only to cross over into the UK’s guitar-centric mainstream if, as Leftfield, The Chemical Brothers and Underworld had shown, vocals were included to leaven all those repetitive beats. Perhaps it has something to do with Homework’s success, then, that one of its few vocal tracks happened to be Around the World, one of the decade’s catchiest singles.\nThe track is a perfect example of Daft Punk’s sound at its most accessible: a post-disco boogie bassline, a minimalist sprinkling of synthetic keyboard melody and a single, naggingly insistent hook. While the vocal performs that role on Around the World, elsewhere the same effect is achieved using a wide variety of sounds: Da Funk’s acidic wah-wah guitar line; the torturous squeal that powers the aural battery of Rollin’ & Scratchin’; a sustained fragment of guitar distortion carrying on the ocean breeze of Fresh; the woozy oscillations and slicing percussion of Indo Silver Club.\nJust as distinctive as the less-is-more approach to each track’s elements is Homework’s love of compression, a sonic tribute to the FM radio stations that fed Daft Punk’s youthful obsessions. Such extreme use of attack and release, augmented still more by a predilection for filtered basslines and astringent hi-hats, establishes a distinctive tension between bass and treble that’s become as key to their sonic palette as their referencing of 70s disco, 80s pop and 90s techno.\nHomework could have been a superb 40-minute album, but at almost twice that length there are definite longueurs. For every bagatelle like High Fidelity or PhÅ“nix, though, there’s a gleaming techno machine like Alive ready to hover into view and throw you forward into an LED-coated future of Kanye samples, Grammys, Tron soundtracks, movies and pyramids. The rise of the robots started here.",
+     "strMood": "Party",
+     "strTheme": "",
+     "strSpeed": "Medium",
+     "strLocation": null,
+     "strMusicBrainzID": "00054665-89fa-33d5-a8f0-1728ea8c32c3",
+     "strMusicBrainzArtistID": "056e4f3e-d505-4dad-8ec1-d04f521cbb56",
+     "strAllMusicID": "mw0000097581",
+     "strBBCReviewID": "vmq4",
+     "strRateYourMusicID": "homework",
+     "strDiscogsID": "26629",
+     "strWikidataID": "Q920504",
+     "strWikipediaID": "Homework_(Daft_Punk_album)",
+     "strGeniusID": null,
+     "strLyricWikiID": null,
+     "strMusicMozID": "Homework",
+     "strItunesID": null,
+     "strAmazonID": null,
+     "strUPCID": "0724384260958",
+     "strSpotifyID": "5uRdvUR7xCnHmUW8n64n9y",
+     "strLocked": "unlocked",
+     "intChecked": "0"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://www.theaudiodb.com/api/v1/json/123/searchtrack.php",
+  "query": {
+   "s": "coldplay",
+   "t": "yellow"
+  },
+  "status": 200,
+  "body": {
+   "track": [
+    {
+     "idTrack": "32724184",
+     "idAlbum": "2109615",
+     "idArtist": "111239",
+     "idLyric": "102256",
+     "idIMVDB": "0",
+     "strTrack": "Yellow",
+     "strAlbum": "Parachutes",
+     "strArtist": "Coldplay",
+     "strArtistAlternate": null,
+     "intCD": "1",
+     "intDuration": "269240",
+     "strGenre": "Pop-Rock",
+     "strMood": "Relaxed",
+     "strStyle": "Rock/Pop",
+     "intTempo": "86",
+     "strTimeSignature": "4/4",
+     "strKey": "B",
+     "strOpenKey": "6d",
+     "intDanceability": "43",
+     "intAcousticness": "0",
+     "intValence": "28",
+     "intEnergy": "66",
+     "intLiveness": "23",
+     "intInstrumentalness": "0",
+     "intSpeechiness": "3",
+     "strTheme": "In Love",
+     "strDescriptionEN": "\"Yellow\" is a song by British alternative rock band Coldplay.",
+     "strTrackThumb": "https://r2.theaudiodb.com/images/media/track/thumb/syswqy1340354244.jpg",
+     "strTrack3DCase": null,
+     "strTrackLyrics": "",
+     "strMusicVid": "https://www.youtube.com/watch?v=yKNxeF4KMsY",
+     "strMusicVidDirector": " James & Alex",
+     "strMusicVidCompany": "The Artists Company",
+     "strMusicVidScreen1": "https://r2.theaudiodb.com/images/media/track/mvidscreen/rpuypx1364211921.jpg",
+     "strMusicVidScreen2": "https://r2.theaudiodb.com/images/media/track/mvidscreen/ytppqt1364212027.jpg",
+     "strMusicVidScreen3": "https://r2.theaudiodb.com/images/media/track/mvidscreen/vuqptv1364212034.jpg",
+     "strMusicVidScreen4": null,
+     "intMusicVidViews": "409342773",
+     "intMusicVidLikes": "1585376",
+     "intMusicVidDislikes": "49796",
+     "intMusicVidFavorites": "0",
+     "intMusicVidComments": "56076",
+     "intTrackNumber": "5",
+     "intLoved": "0",
+     "intScore": "9.35714",
+     "intPopularity": "91",
+     "intScoreVotes": "14",
+     "intTotalListeners": "3591480",
+     "intTotalPlays": "39532808",
+     "strMusicBrainzID": "729cf505-94eb-4fbe-bc76-cbae44cff091",
+     "strMusicBrainzAlbumID": "1dc4c347-a1db-32aa-b14f-bc9cc507b843",
+     "strMusicBrainzArtistID": "cc197bad-dc9c-440d-a5b5-d52ba2e14234",
+     "strSpotifyID": "3AJwUDP919kvQ9QcozQPxg",
+     "strDeezerID": null,
+     "strISRC": "GBAYE0000267",
+     "intChecked": "1",
+     "intChecked2": "1",
+     "intChecked3": null,
+     "strLocked": "Unlocked"
+    }
+   ]
+  }
+ },
+ {
+  "url": "https://www.theaudiodb.com/api/v1/json/123/discography.php",
+  "query": {
+   "s": "coldplay"
+  },
+  "status": 200,
+  "body": {
+   "album": [
+    {
+     "strAlbum": "Moon Music",
+     "intYearReleased": "2024"
+    }
+   ]
+  }
+ }
+]
