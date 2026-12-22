@@ -7,7 +7,7 @@ verify: python ../.github/scripts/check_examples.py
 see: dataset.md
 -->
 
-`audiodb_artists` collects artist records. It runs on [harvestkit](https://github.com/LeMetadatarr/harvestkit). It reads artist IDs from pages of the TheAudioDB website, and each artist record from the API.
+`audiodb_artists` collects artist records. It runs on [harvestkit](https://github.com/LeMetadatarr/harvestkit). It reads artist IDs from pages of the TheAudioDB website, and each artist record from the API. The tests use made-up pages, and no run on the live website is recorded.
 
 ## Commands
 
@@ -24,7 +24,7 @@ pyaudiodb-harvest audiodb_artists --output data --limit 50
 | `--output DIR` | `~/.cache/metadatarr/scrapers` | Folder of the rows and the checkpoint |
 | `--delay SECS` | `2` | Minimum time between requests of the harvester |
 | `--limit N` | `0` (no limit) | Stop when the file has `N` rows |
-| `--fill` | off | After the crawl, try each ID from the lowest ID found to 5000 above the highest |
+| `--fill` | off | After the crawl, try each ID from the lowest ID found to 5000 above the highest, see [Resume and errors](#resume-and-errors) |
 | `--api-key KEY` | `123` | Your own API key |
 | `--requests-per-minute N` | not set | Limit of a paid key. It replaces `--delay`. |
 | `-v` | off | Debug messages |
@@ -43,7 +43,7 @@ The checkpoint `audiodb_artists_checkpoint.json` holds the stage and the queue. 
 
 A failed request stops the run with an exception, for example for a rejected key or HTTP 429. The next run repeats that step. A chart page without artist links also stops the run. An artist that the API does not have gives no row.
 
-After a complete harvest, a run fetches nothing and names the file to delete. With harvestkit older than 0.1.3a1, that run fails ([harvestkit issue 4](https://github.com/LeMetadatarr/harvestkit/issues/4)).
+After a complete harvest, a run fetches nothing and names the file to delete, whatever options you give. So give `--fill` before the harvest completes. To use it later, delete the checkpoint and run with `--fill`: the crawl runs again from the start, and `fill` follows. With harvestkit older than 0.1.3a1, that run fails ([harvestkit issue 4](https://github.com/LeMetadatarr/harvestkit/issues/4)).
 
 ## Stealth extra
 
