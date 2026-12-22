@@ -16,5 +16,5 @@ To install it and make a first request, see the [quickstart](../README.md#quicks
 | Page | What you get there |
 | :--- | :--- |
 | [Query TheAudioDB](client.md) | Each client call, its result, errors, limits and cache |
-| [The harvester](harvest.md) | What it does, its options, its defects and publication |
+| [Run a harvest](harvest.md) | Commands, options, stages, errors and publication |
 | [Dataset fields](dataset.md) | The name and source of each harvested field |

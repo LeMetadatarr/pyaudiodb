@@ -26,7 +26,7 @@ The harvester writes one JSON object for each artist to `audiodb_artists.jsonl`.
 | `website` | `strWebsite` |
 | `facebook` | `strFacebook` |
 | `twitter` | `strTwitter` |
-| `biography_en` | `strBiographyEN`, cut to 600 characters. Always empty, see [issue 9](https://github.com/LeMetadatarr/pyaudiodb/issues/9). |
+| `biography_en` | `strBiography`, cut to 600 characters |
 | `members` | `intMembers` |
 | `label` | `strLabel` |
 | `gender` | `strGender` |

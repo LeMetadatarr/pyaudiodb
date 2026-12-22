@@ -186,5 +186,20 @@
     }
    ]
   }
+ },
+ {
+  "url": "https://www.theaudiodb.com/api/v1/json/123/discography.php",
+  "query": {
+   "s": "coldplay"
+  },
+  "status": 200,
+  "body": {
+   "album": [
+    {
+     "strAlbum": "Moon Music",
+     "intYearReleased": "2024"
+    }
+   ]
+  }
  }
 ]

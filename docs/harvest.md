@@ -1,19 +1,13 @@
-# The harvester
+# Run a harvest
 <!-- agent-hint
-covers: the audiodb_artists harvester, its options, stages, defects and publication
+covers: the audiodb_artists harvester, its options, stages, errors and publication
 source: pyaudiodb/harvest/__init__.py, pyaudiodb/harvest/audiodb_artists.py
 generated: no
 verify: python ../.github/scripts/check_examples.py
 see: dataset.md
 -->
 
-`audiodb_artists` collects artist records. It runs on [harvestkit](https://github.com/LeMetadatarr/harvestkit).
-
-Do not run it for data:
-
-- It asks the API with the key `2`, which answers HTTP 404. It collects no rows and logs no error ([issue 4](https://github.com/LeMetadatarr/pyaudiodb/issues/4)).
-- It finds artist IDs on pages of the website. The terms of use forbid that ([issue 8](https://github.com/LeMetadatarr/pyaudiodb/issues/8)).
-- The crawl does not end when two artists link to each other ([issue 5](https://github.com/LeMetadatarr/pyaudiodb/issues/5)).
+`audiodb_artists` collects artist records. It runs on [harvestkit](https://github.com/LeMetadatarr/harvestkit). It reads artist IDs from pages of the TheAudioDB website, and each artist record from the API.
 
 ## Commands
 
@@ -21,29 +15,56 @@ Do not run it for data:
 pyaudiodb-harvest --list
 ```
 
-`pyaudiodb-harvest audiodb_artists --help` shows these options.
+```bash
+pyaudiodb-harvest audiodb_artists --output data --limit 50
+```
 
-| Option | Effect |
-| :--- | :--- |
-| `--output DIR` | Folder for the rows and the checkpoint. The default is `~/.cache/metadatarr/scrapers`. |
-| `--delay SECS` | Seconds between requests. The default is 1. |
-| `--limit N` | Stop when the dataset has N rows. `0` sets no limit. |
-| `--fill` | After the crawl, try each ID from the lowest ID found to 5000 above the highest. |
-| `-v` | Show debug messages. |
+| Option | Default | Effect |
+| :--- | :--- | :--- |
+| `--output DIR` | `~/.cache/metadatarr/scrapers` | Folder of the rows and the checkpoint |
+| `--delay SECS` | `2` | Minimum time between requests of the harvester |
+| `--limit N` | `0` (no limit) | Stop when the file has `N` rows |
+| `--fill` | off | After the crawl, try each ID from the lowest ID found to 5000 above the highest |
+| `--api-key KEY` | `123` | Your own API key |
+| `--requests-per-minute N` | not set | Limit of a paid key. It replaces `--delay`. |
+| `-v` | off | Debug messages |
+
+The API calls keep the 30 requests per minute of the free key, also with a shorter `--delay`, unless you give `--requests-per-minute`.
 
 ## Stages
 
 1. `seed` reads the artist IDs on the chart page of the website.
-2. `crawl` reads each artist from the API, then reads the website page of the artist for related IDs.
+2. `crawl` reads each artist from the API, then reads the website page of the artist for related IDs. It reads each ID one time.
 3. `fill` runs only with `--fill`.
 
-The checkpoint `audiodb_artists_checkpoint.json` holds the stage and the queue. A second run on the folder of a completed run fails ([harvestkit issue 4](https://github.com/LeMetadatarr/harvestkit/issues/4)).
+## Resume and errors
 
-The extra `stealth` installs `unblock_requests`, and the harvester then sends its requests through the `CloudflareSession` class of that package. The class imitates the TLS connection of a Chrome browser only when `curl_cffi` is also installed. The extra does not install `curl_cffi`.
+The checkpoint `audiodb_artists_checkpoint.json` holds the stage and the queue. Run the same command to continue.
 
-## Publication
+A failed request stops the run with an exception, for example for a rejected key or HTTP 429. The next run repeats that step. A chart page without artist links also stops the run. An artist that the API does not have gives no row.
 
-There is no upload command here. The harvester collects no rows, and the terms of TheAudioDB give no data licence that lets you publish the records.
+After a complete harvest, a run fetches nothing and names the file to delete. With harvestkit older than 0.1.3a1, that run fails ([harvestkit issue 4](https://github.com/LeMetadatarr/harvestkit/issues/4)).
+
+## Stealth extra
+
+The extra `stealth` installs `unblock_requests`, and the harvester then reads the website pages through the `CloudflareSession` class of that package. The class imitates the TLS connection of a Chrome browser only when `curl_cffi` is also installed. The extra does not install `curl_cffi`.
+
+## Publish to Hugging Face
+
+The `hf` extra installs the publisher of harvestkit. `--dry-run` builds the dataset and uploads nothing.
+
+```bash
+uv pip install --prerelease=allow ".[hf]"
+python -m harvestkit.publish --name audiodb_artists --output data --dry-run
+```
+
+An upload needs `--license`. For a licence that has no Hugging Face ID, give its name and a link:
+
+```bash
+python -m harvestkit.publish --name audiodb_artists --output data --license other --license-name "TheAudioDB terms of use" --license-link https://www.theaudiodb.com/docs_terms_of_use.php --source-name TheAudioDB --source-url https://www.theaudiodb.com
+```
+
+The command uploads a private dataset to `LeData/media-metadata-audiodb-artists`.
 
 ---
 [← Prev](client.md) · [Home](index.md) · [Next →](dataset.md)
