@@ -53,6 +53,7 @@ BUILTIN_RATE_LIMITS: Dict[str, float] = {
     "musicbrainz.org": 1.0,   # https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting — 1 req/s
     "api.discogs.com": 1.0,   # https://www.discogs.com/developers — 60 req/min authenticated
     "www.wikidata.org": 0.5,  # https://www.wikidata.org/wiki/Wikidata:Data_access — courteous 2 req/s
+    "www.theaudiodb.com": 2.0,  # https://www.theaudiodb.com/free_music_api — 30 req/min with the free key
 }
 
 
@@ -235,19 +236,23 @@ class CachingRateLimitedAdapter(requests.adapters.HTTPAdapter):
         return response
 
 
-def make_session(rate_limits: Optional[Dict[str, float]] = None) -> requests.Session:
+def make_session(rate_limits: Optional[Dict[str, float]] = None,
+                 limiter: Optional[HostRateLimiter] = None) -> requests.Session:
     """Build a :class:`requests.Session` mounting :class:`CachingRateLimitedAdapter`
     on ``http://`` and ``https://``.
 
     *rate_limits* registers or overrides per-host minimum intervals (seconds) on
     the shared limiter, so a caller with a stricter policy (e.g. a token-scoped
     limit) can tighten a host without weakening it for others.
+
+    *limiter* replaces the shared limiter for this session, for a caller whose
+    key has a higher limit than the shared one.
     """
     if rate_limits:
         for host, interval in rate_limits.items():
             _GLOBAL_LIMITER.set_interval(host, interval)
 
-    adapter = CachingRateLimitedAdapter(_GLOBAL_LIMITER, _cache_from_env())
+    adapter = CachingRateLimitedAdapter(limiter or _GLOBAL_LIMITER, _cache_from_env())
     session = requests.Session()
     session.mount("http://", adapter)
     session.mount("https://", adapter)

@@ -1,7 +1,7 @@
 from typing import List, Optional
 
 from .version import __version__
-from .transport import make_session
+from .transport import HostRateLimiter, make_session
 
 # Canonical user-agent string for this client. Keeping this in one place
 # means a version bump doesn't need to touch the client constructor.
@@ -10,48 +10,62 @@ _USER_AGENT = f"pyaudiodb/{__version__}"
 from .models import (
     AudioDBArtist,
     AudioDBAlbum,
+    AudioDBDiscographyEntry,
     AudioDBTrack,
 )
 
 
 class AudioDBClient:
-    """Client for TheAudioDB free API (key=123).
+    """Client for the TheAudioDB v1 API.
 
-    All endpoints are read-only and require no authentication.  The free key
-    ``123`` is the public key documented at theaudiodb.com/api_guide.php.
+    The default ``api_key`` is ``123``, the free key that
+    theaudiodb.com/free_music_api documents, and requests are spaced for its
+    limit of 30 per minute. With a paid key, pass ``requests_per_minute`` too.
+
+    A method returns an empty list or ``None`` only when the API has no match.
+    A failure raises: ``requests.RequestException`` for a network error, an
+    HTTP error status (404 for a rejected key, 429 over the limit) or a body
+    that is not JSON, and ``ValueError`` for JSON without the expected field.
     """
 
-    BASE = "https://www.theaudiodb.com/api/v1/json/123"
+    BASE = "https://www.theaudiodb.com/api/v1/json"
 
-    def __init__(self, user_agent: str = _USER_AGENT):
-        self._session = make_session()
+    def __init__(self, user_agent: str = _USER_AGENT, *, api_key: str = "123",
+                 requests_per_minute: Optional[int] = None):
+        limiter = None
+        if requests_per_minute is not None:
+            limiter = HostRateLimiter(default_interval=60 / requests_per_minute)
+        self._base = f"{self.BASE}/{api_key}"
+        self._session = make_session(limiter=limiter)
         self._session.headers["User-Agent"] = user_agent
         self._session.headers["Accept"] = "application/json"
 
     def _get(self, path: str, **params) -> dict:
-        try:
-            r = self._session.get(f"{self.BASE}/{path}", params=params, timeout=10)
-            r.raise_for_status()
-            return r.json()
-        except Exception:
-            return {}
+        r = self._session.get(f"{self._base}/{path}", params=params, timeout=10)
+        r.raise_for_status()
+        return r.json()
+
+    def _items(self, path: str, key: str, **params) -> list:
+        """The records under *key*; the API sends ``null`` for no match."""
+        data = self._get(path, **params)
+        if not isinstance(data, dict) or key not in data:
+            raise ValueError(f"{path}: the answer has no {key!r} field: {data!r:.200}")
+        return data[key] or []
 
     # ------------------------------------------------------------------
     # Artist
     # ------------------------------------------------------------------
 
     def search_artist(self, name: str) -> List[AudioDBArtist]:
-        data = self._get("search.php", s=name)
-        return [AudioDBArtist.model_validate(a) for a in (data.get("artists") or [])]
+        items = self._items("search.php", "artists", s=name)
+        return [AudioDBArtist.model_validate(a) for a in items]
 
     def get_artist(self, audiodb_id: str) -> Optional[AudioDBArtist]:
-        data = self._get("artist.php", i=audiodb_id)
-        artists = data.get("artists") or []
+        artists = self._items("artist.php", "artists", i=audiodb_id)
         return AudioDBArtist.model_validate(artists[0]) if artists else None
 
     def get_artist_by_mbid(self, mbid: str) -> Optional[AudioDBArtist]:
-        data = self._get("artist-mb.php", i=mbid)
-        artists = data.get("artists") or []
+        artists = self._items("artist-mb.php", "artists", i=mbid)
         return AudioDBArtist.model_validate(artists[0]) if artists else None
 
     # ------------------------------------------------------------------
@@ -62,44 +76,35 @@ class AudioDBClient:
         params = {"s": artist}
         if album:
             params["a"] = album
-        data = self._get("searchalbum.php", **params)
-        return [AudioDBAlbum.model_validate(a) for a in (data.get("album") or [])]
+        items = self._items("searchalbum.php", "album", **params)
+        return [AudioDBAlbum.model_validate(a) for a in items]
 
     def get_album(self, audiodb_id: str) -> Optional[AudioDBAlbum]:
-        data = self._get("album.php", i=audiodb_id)
-        albums = data.get("album") or []
+        albums = self._items("album.php", "album", i=audiodb_id)
         return AudioDBAlbum.model_validate(albums[0]) if albums else None
 
     def get_album_by_mbid(self, mbid: str) -> Optional[AudioDBAlbum]:
-        data = self._get("album-mb.php", i=mbid)
-        albums = data.get("album") or []
+        albums = self._items("album-mb.php", "album", i=mbid)
         return AudioDBAlbum.model_validate(albums[0]) if albums else None
 
-    def discography(self, artist: str) -> List[AudioDBAlbum]:
-        """Lightweight discography — returns album name + year only (free tier)."""
-        data = self._get("discography.php", s=artist)
-        out = []
-        for raw in data.get("album") or []:
-            try:
-                out.append(AudioDBAlbum.model_validate(raw))
-            except Exception:
-                pass
-        return out
+    def discography(self, artist: str) -> List[AudioDBDiscographyEntry]:
+        """Album names and release years. The API sends no album ID here; use
+        :meth:`search_album` for the full records."""
+        items = self._items("discography.php", "album", s=artist)
+        return [AudioDBDiscographyEntry.model_validate(a) for a in items]
 
     # ------------------------------------------------------------------
     # Track
     # ------------------------------------------------------------------
 
     def search_track(self, artist: str, title: str) -> List[AudioDBTrack]:
-        data = self._get("searchtrack.php", s=artist, t=title)
-        return [AudioDBTrack.model_validate(t) for t in (data.get("track") or [])]
+        items = self._items("searchtrack.php", "track", s=artist, t=title)
+        return [AudioDBTrack.model_validate(t) for t in items]
 
     def get_track(self, audiodb_id: str) -> Optional[AudioDBTrack]:
-        data = self._get("track.php", h=audiodb_id)
-        tracks = data.get("track") or []
+        tracks = self._items("track.php", "track", h=audiodb_id)
         return AudioDBTrack.model_validate(tracks[0]) if tracks else None
 
     def get_track_by_mbid(self, mbid: str) -> Optional[AudioDBTrack]:
-        data = self._get("track-mb.php", i=mbid)
-        tracks = data.get("track") or []
+        tracks = self._items("track-mb.php", "track", i=mbid)
         return AudioDBTrack.model_validate(tracks[0]) if tracks else None
