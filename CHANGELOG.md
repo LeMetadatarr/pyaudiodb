@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3a1](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.3a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.2a1...0.1.3a1)
+
+**Merged pull requests:**
+
+- fix: raise on client failures, parse discography, keep the rate limit [\#11](https://github.com/LeMetadatarr/pyaudiodb/pull/11) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.2a1](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.2a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.1a1...0.1.2a1)
