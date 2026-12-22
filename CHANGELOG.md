@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4a1](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.4a1) (2026-12-22)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.3a1...0.1.4a1)
+
+**Merged pull requests:**
+
+- fix: end the artist crawl, use key 123 and stop on a failed request [\#12](https://github.com/LeMetadatarr/pyaudiodb/pull/12) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.3a1](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.3a1) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.2a1...0.1.3a1)
