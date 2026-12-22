@@ -32,7 +32,7 @@ def test_audiodb_map_row_schema():
         "strWebsite": "nirvana.com",
         "strFacebook": None,
         "strTwitter": None,
-        "strBiographyEN": "x" * 700,
+        "strBiography": "x" * 700,
         "intMembers": "3",
         "strLabel": "DGC",
         "strGender": "Male",
@@ -68,12 +68,12 @@ def test_audiodb_fetch_seed_stage_seeds_queue(monkeypatch):
 
 def test_audiodb_fetch_crawl_stage_pops_and_expands_queue(monkeypatch):
     src = AudioDBArtistsSource()
-    src._api_get = lambda path, params: {"artists": [{"idArtist": "111", "strArtist": "Nirvana"}]}
+    src.client._items = lambda path, key, **params: [{"idArtist": "111", "strArtist": "Nirvana"}]
     src._html_get = lambda url: '<a href="/artist/333-foo-fighters">Foo Fighters</a>'
     rows, cursor = src.fetch({"stage": "crawl", "queue": ["111"]})
     assert len(rows) == 1
     assert rows[0]["name"] == "Nirvana"
-    assert cursor == {"stage": "crawl", "queue": ["333"]}
+    assert cursor == {"stage": "crawl", "queue": ["333"], "visited": ["111"]}
 
 
 def test_audiodb_fetch_crawl_stage_finishes_without_fill():
