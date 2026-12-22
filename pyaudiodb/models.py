@@ -69,6 +69,23 @@ class AudioDBAlbum(BaseModel):
             return None
 
 
+class AudioDBDiscographyEntry(BaseModel):
+    """One line of ``discography.php``, which has no album ID."""
+
+    model_config = ConfigDict(extra="ignore", populate_by_name=True)
+
+    name: str = Field(alias="strAlbum")
+    year: Optional[int] = Field(None, alias="intYearReleased")
+
+    @field_validator("year", mode="before")
+    @classmethod
+    def _coerce_int(cls, v):
+        try:
+            return int(v) if v not in (None, "") else None
+        except (TypeError, ValueError):
+            return None
+
+
 class AudioDBTrack(BaseModel):
     model_config = ConfigDict(extra="ignore", populate_by_name=True)
 

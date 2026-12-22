@@ -12,6 +12,7 @@ from pyaudiodb.client import AudioDBClient
 from pyaudiodb.models import (
     AudioDBArtist,
     AudioDBAlbum,
+    AudioDBDiscographyEntry,
     AudioDBTrack,
 )
 
@@ -20,5 +21,6 @@ __all__ = [
     "AudioDBClient",
     "AudioDBArtist",
     "AudioDBAlbum",
+    "AudioDBDiscographyEntry",
     "AudioDBTrack",
 ]
