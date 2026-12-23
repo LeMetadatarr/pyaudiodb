@@ -43,7 +43,9 @@ The checkpoint `audiodb_artists_checkpoint.json` holds the stage and the queue. 
 
 A failed request stops the run with an exception, for example for a rejected key or HTTP 429. The next run repeats that step. A chart page without artist links also stops the run. An artist that the API does not have gives no row.
 
-After a complete harvest, a run fetches nothing and names the file to delete, whatever options you give. So give `--fill` before the harvest completes. To use it later, delete the checkpoint and run with `--fill`: the crawl runs again from the start, and `fill` follows. With harvestkit older than 0.1.3a1, that run fails ([harvestkit issue 4](https://github.com/LeMetadatarr/harvestkit/issues/4)).
+After a complete harvest, a run without `--refresh` fetches nothing and names the file to delete. So give `--fill` before the harvest completes. To use it later, delete the checkpoint and run with `--fill`: the crawl runs again from the start, and `fill` follows.
+
+`--refresh` collects all again and replaces the dataset. When rows of the old file are not in the new one, the old file stays as `audiodb_artists.jsonl.kept-1`, or the next free number, with a warning. An artist can be missing because a page of the crawl had no links.
 
 ## Stealth extra
 
