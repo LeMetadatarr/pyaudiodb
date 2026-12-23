@@ -4,14 +4,16 @@ import base64
 import hashlib
 import json
 import logging
+import pickle
 import threading
 import traceback
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 import pytest
 import requests
+from urllib3.util.retry import Retry
 
-from pyaudiodb import AudioDBClient, transport
+from pyaudiodb import AudioDBClient
 
 KEY = "DUMMY55501"
 
@@ -123,7 +125,38 @@ def test_a_cached_reply_has_the_real_address(server, monkeypatch, tmp_path):
     assert c._session.get(url).url == url and len(server.asked) == 1
 
 
-def test_a_log_line_without_a_key_does_not_change():
-    record = logging.LogRecord("urllib3.connectionpool", logging.DEBUG, "", 0, "%s://%s", ("https", "x.org"), None)
-    assert all(f.filter(record) for f in logging.getLogger("urllib3.connectionpool").filters)
-    assert record.args == ("https", "x.org") and transport.hide_key("https://x.org/a?b=c") == "https://x.org/a?b=c"
+def test_the_retry_line_does_not_hold_the_key(server, caplog, monkeypatch):
+    """This line has no host."""
+    c = client("http://127.0.0.1:1/api/v1/json")
+    monkeypatch.setattr(c._session.get_adapter(c._base), "max_retries", Retry(1))
+    with pytest.raises(requests.ConnectionError):
+        c.search_artist("x")
+    assert "Retrying" in caplog.text and KEY not in caplog.text
+
+
+@pytest.mark.parametrize("name", ["urllib3.connectionpool", "urllib3.util.retry"])
+def test_the_log_line_of_another_request_does_not_change(name):
+    line = 'https://api.example:443 "GET /api/v1/json/users HTTP/1.1" 200'
+    record = logging.LogRecord(name, logging.DEBUG, "", 0, "%s", (line,), None)
+    assert logging.getLogger(name).filter(record)
+    assert record.getMessage() == line
+
+
+@pytest.mark.parametrize("name", ["urllib3.connectionpool", "urllib3.util.retry", "pyaudiodb.transport"])
+def test_a_log_call_with_wrong_arguments_does_not_raise(name, monkeypatch, caplog):
+    monkeypatch.setattr(logging, "raiseExceptions", False)
+    logger = logging.getLogger(name)
+    monkeypatch.setattr(logger, "handlers", [logging.StreamHandler()])
+    monkeypatch.setattr(logger, "propagate", False)
+    with caplog.at_level(logging.DEBUG, name):
+        logger.debug("%d and %d", "one")
+
+
+@pytest.mark.parametrize("failure", ["refused", "status"])
+def test_a_pickled_error_does_not_show_the_key(server, failure):
+    base = server.base if failure == "status" else "http://127.0.0.1:1/api/v1/json"
+    with pytest.raises(requests.RequestException) as raised:
+        client(base).search_artist("x")
+    loaded = pickle.loads(pickle.dumps(raised.value))
+    assert type(loaded) is type(raised.value)
+    assert "/api/v1/json/***/search.php" in str(loaded) and KEY not in everything(loaded)
