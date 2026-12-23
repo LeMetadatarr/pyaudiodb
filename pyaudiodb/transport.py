@@ -36,6 +36,7 @@ import os
 import re
 import threading
 import time
+from contextvars import ContextVar
 from pathlib import Path
 from typing import Callable, Dict, Optional
 from urllib.parse import urlsplit
@@ -64,14 +65,23 @@ def hide_key_in_error(exc: BaseException) -> None:
             continue
         seen.add(id(error))
         error.args = tuple(hide_key(a) if isinstance(a, str) else a for a in error.args)
+        # a pickled urllib3 error is built again from its attributes, not from args
+        for name, value in vars(error).items():
+            if isinstance(value, str):
+                setattr(error, name, hide_key(value))
         todo += [e for e in (*error.args, error.__cause__, error.__context__) if isinstance(e, BaseException)]
 
 
+#: True while a session of this module sends. Not each line of urllib3 names the host.
+_sending: ContextVar[bool] = ContextVar("pyaudiodb_sending", default=False)
+
+
 class _HideKey(logging.Filter):
+    """Masks the log lines of a request of this module, and no other."""
+
     def filter(self, record):
-        message = record.getMessage()
-        if _KEY.search(message):
-            record.msg, record.args = hide_key(message), None
+        if _sending.get():
+            record.msg, record.args = hide_key(record.getMessage()), None
         return True
 
 
@@ -254,6 +264,13 @@ class CachingRateLimitedAdapter(requests.adapters.HTTPAdapter):
         super().__init__(**kwargs)
 
     def send(self, request, **kwargs):  # type: ignore[override]
+        token = _sending.set(True)
+        try:
+            return self._send(request, **kwargs)
+        finally:
+            _sending.reset(token)
+
+    def _send(self, request, **kwargs):
         host = urlsplit(request.url).netloc.lower()
         self._limiter.wait(host)
 
