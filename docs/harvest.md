@@ -45,6 +45,8 @@ A failed request stops the run with an exception, for example for a rejected key
 
 After a complete harvest, a run fetches nothing and names the file to delete, whatever options you give. So give `--fill` before the harvest completes. To use it later, delete the checkpoint and run with `--fill`: the crawl runs again from the start, and `fill` follows. With harvestkit older than 0.1.3a1, that run fails ([harvestkit issue 4](https://github.com/LeMetadatarr/harvestkit/issues/4)).
 
+`--refresh` collects all again and replaces the dataset. When rows of the old file are not in the new one, the old file stays as `audiodb_artists.jsonl.kept-1`, or the next free number, with a warning. An artist can be missing because a page of the crawl had no links.
+
 ## Stealth extra
 
 The extra `stealth` installs `unblock_requests`, and the harvester then reads the website pages through the `CloudflareSession` class of that package. The class imitates the TLS connection of a Chrome browser only when `curl_cffi` is also installed. The extra does not install `curl_cffi`.

@@ -1,14 +1,13 @@
-"""A refresh of other options keeps the old file; of the same options, none."""
+"""A refresh that lacks rows of the old file keeps it.
+
+The crawl follows the links of web pages, so a general page makes it shorter.
+"""
 import json
 
 import pytest
 from harvestkit import run_cli
 
 from pyaudiodb.harvest.audiodb_artists import AudioDBArtistsSource
-
-SOURCES = [
-    (AudioDBArtistsSource, (), ("--fill",)),
-]
 
 
 def harvest(monkeypatch, source, folder, *args, ids=("1", "2", "3")):
@@ -22,19 +21,10 @@ def rows(folder, source, suffix=""):
     return [json.loads(line)[source.id_field] for line in path.read_text().splitlines()]
 
 
-@pytest.mark.parametrize("source, options, other", SOURCES)
-def test_the_same_options_drop_a_removed_row_and_keep_no_file(
-        tmp_path, monkeypatch, source, options, other):
-    harvest(monkeypatch, source, tmp_path, *options)
-    harvest(monkeypatch, source, tmp_path, *options, "--refresh", ids=("1", "3"))
+@pytest.mark.parametrize("source", [AudioDBArtistsSource])
+def test_a_missing_row_stays_in_the_old_file(tmp_path, monkeypatch, source):
+    harvest(monkeypatch, source, tmp_path)
+    harvest(monkeypatch, source, tmp_path, "--refresh", ids=("1", "3"))
 
     assert rows(tmp_path, source) == ["1", "3"]
-    assert not list(tmp_path.glob("*.kept-*"))
-
-
-@pytest.mark.parametrize("source, options, other", SOURCES)
-def test_other_options_keep_the_old_file(tmp_path, monkeypatch, source, options, other):
-    harvest(monkeypatch, source, tmp_path, *options)
-    harvest(monkeypatch, source, tmp_path, *other, "--refresh", ids=("1",))
-
     assert rows(tmp_path, source, ".kept-1") == ["1", "2", "3"]
