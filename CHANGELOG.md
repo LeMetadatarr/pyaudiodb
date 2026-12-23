@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.7a1](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.7a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.6a1...0.1.7a1)
+
+**Merged pull requests:**
+
+- fix: limit the key filter to own requests, and mask a pickled error [\#16](https://github.com/LeMetadatarr/pyaudiodb/pull/16) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.6a1](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.6a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.5a1...0.1.6a1)
