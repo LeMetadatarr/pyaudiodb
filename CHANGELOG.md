@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.6a1](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.6a1) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.5a1...0.1.6a1)
+
+**Merged pull requests:**
+
+- fix: hide the API key in error texts, log lines and cache files [\#15](https://github.com/LeMetadatarr/pyaudiodb/pull/15) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.5a1](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.5a1) (2026-12-23)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.4a3...0.1.5a1)
