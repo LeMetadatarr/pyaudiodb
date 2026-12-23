@@ -58,10 +58,10 @@ uv pip install --prerelease=allow ".[hf]"
 python -m harvestkit.publish --name audiodb_artists --output data --dry-run
 ```
 
-An upload needs `--license`. For a licence that has no Hugging Face ID, give its name and a link:
+An upload needs `--license`. The data label is CC BY-NC-SA 4.0. It is a label for the data, not for the code:
 
 ```bash
-python -m harvestkit.publish --name audiodb_artists --output data --license other --license-name "TheAudioDB terms of use" --license-link https://www.theaudiodb.com/docs_terms_of_use.php --source-name TheAudioDB --source-url https://www.theaudiodb.com
+python -m harvestkit.publish --name audiodb_artists --output data --license cc-by-nc-sa-4.0 --source-name TheAudioDB --source-url https://www.theaudiodb.com
 ```
 
 The command uploads a private dataset to `LeData/media-metadata-audiodb-artists`.
