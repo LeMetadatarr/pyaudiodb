@@ -46,6 +46,8 @@ Moon Music 2024
 
 `AudioDBClient(api_key="your-key", requests_per_minute=100)` uses your own key and its limit. The default is the free key `123`.
 
+The key is a part of each address. Error texts, log lines and cache files show `***` in its place, and the free key stays readable. The attributes `error.request.url` and `error.response.url` hold the real address. A cache file of release 0.1.5a1 or an earlier one can hold the key: `pyaudiodb.transport.clear()` removes all cache files.
+
 ## Records
 
 Each ID is a string. A field that the API does not give is `None`.

@@ -1,7 +1,7 @@
 from typing import List, Optional
 
 from .version import __version__
-from .transport import HostRateLimiter, make_session
+from .transport import HostRateLimiter, hide_key_in_error, make_session
 
 # Canonical user-agent string for this client. Keeping this in one place
 # means a version bump doesn't need to touch the client constructor.
@@ -41,9 +41,13 @@ class AudioDBClient:
         self._session.headers["Accept"] = "application/json"
 
     def _get(self, path: str, **params) -> dict:
-        r = self._session.get(f"{self._base}/{path}", params=params, timeout=10)
-        r.raise_for_status()
-        return r.json()
+        try:
+            r = self._session.get(f"{self._base}/{path}", params=params, timeout=10)
+            r.raise_for_status()
+            return r.json()
+        except Exception as exc:  # its text quotes the address, which holds the key
+            hide_key_in_error(exc)
+            raise
 
     def _items(self, path: str, key: str, **params) -> list:
         """The records under *key*; the API sends ``null`` for no match."""

@@ -33,6 +33,7 @@ import hashlib
 import json
 import logging
 import os
+import re
 import threading
 import time
 from pathlib import Path
@@ -43,6 +44,40 @@ import requests
 import requests.adapters
 
 LOG = logging.getLogger("pyaudiodb.transport")
+
+# The key of TheAudioDB is a part of the path. The free key 123 is public.
+_KEY = re.compile(r"(/api/v1/json/)(?!123/)[^/\s?#]+")
+
+
+def hide_key(text: str) -> str:
+    """*text* without the API key of the addresses in it."""
+    return _KEY.sub(r"\1***", text)
+
+
+def hide_key_in_error(exc: BaseException) -> None:
+    """Mask the texts of *exc* and of the errors that it holds: a traceback prints
+    them all. ``exc.request`` and ``exc.response`` keep the real address."""
+    todo, seen = [exc], set()
+    while todo:
+        error = todo.pop()
+        if id(error) in seen:
+            continue
+        seen.add(id(error))
+        error.args = tuple(hide_key(a) if isinstance(a, str) else a for a in error.args)
+        todo += [e for e in (*error.args, error.__cause__, error.__context__) if isinstance(e, BaseException)]
+
+
+class _HideKey(logging.Filter):
+    def filter(self, record):
+        message = record.getMessage()
+        if _KEY.search(message):
+            record.msg, record.args = hide_key(message), None
+        return True
+
+
+# the loggers that print the path of a request
+for _name in (LOG.name, "urllib3.connectionpool", "urllib3.util.retry"):
+    logging.getLogger(_name).addFilter(_HideKey())
 
 _DEFAULT_CACHE_DIR = Path.home() / ".cache" / "pyaudiodb" / "http"
 _DEFAULT_TTL = 86400
@@ -163,7 +198,7 @@ class DiskCache:
                     pass
                 return None
         LOG.debug("http_cache HIT  %s", url)
-        return _make_response(data)
+        return _make_response({**data, "url": url})  # the file hides the key
 
     def store(self, method: str, url: str, body: Optional[bytes],
               response: requests.Response) -> None:
@@ -174,7 +209,7 @@ class DiskCache:
                 "status_code": response.status_code,
                 "headers": dict(response.headers),
                 "encoding": response.encoding,
-                "url": response.url,
+                "url": hide_key(response.url),
                 "content_b64": base64.b64encode(response.content).decode("ascii"),
             }
             path.write_text(json.dumps(entry, separators=(",", ":")), encoding="utf-8")
