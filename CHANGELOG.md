@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.4a3](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.4a3) (2026-12-23)
+
+[Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.4a2...0.1.4a3)
+
+**Merged pull requests:**
+
+- docs: publish the data as CC BY-NC-SA 4.0 [\#13](https://github.com/LeMetadatarr/pyaudiodb/pull/13) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.1.4a2](https://github.com/LeMetadatarr/pyaudiodb/tree/0.1.4a2) (2026-12-22)
 
 [Full Changelog](https://github.com/LeMetadatarr/pyaudiodb/compare/0.1.4a1...0.1.4a2)
